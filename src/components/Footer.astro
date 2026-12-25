@@ -1,6 +1,11 @@
 ---
 import { SITE_AUTHOR } from "@/const/names";
 
+interface Props {
+  showAnalyticsSettings: boolean;
+}
+
+const { showAnalyticsSettings } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -12,15 +17,17 @@ const year = new Date().getFullYear();
     <a class="py-3" href="/privacy/">
       Privacy
     </a>
-    <button
-      class="cursor-pointer py-3"
-      type="button"
-      aria-controls="analytics-consent"
-      aria-expanded="false"
-      data-analytics-settings
-      hidden
-    >
-      Analytics settings
-    </button>
+    {showAnalyticsSettings && (
+      <button
+        class="cursor-pointer py-3"
+        type="button"
+        aria-controls="analytics-consent"
+        aria-expanded="false"
+        data-analytics-settings
+        hidden
+      >
+        Analytics settings
+      </button>
+    )}
   </div>
 </footer>
