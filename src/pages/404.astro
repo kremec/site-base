@@ -3,7 +3,12 @@ import { SITE_TITLE } from "@/const/names";
 import Page from "@/layouts/Page.astro";
 ---
 
-<Page title={`Page Not Found | ${SITE_TITLE}`} heading="404 - Page Not Found">
+<Page
+  title={`Page Not Found | ${SITE_TITLE}`}
+  heading="404 - Page Not Found"
+  description="This page could not be found. Return to the subbyte homepage."
+  noindex
+>
   <a href="/">
     <p class="underline md:no-underline md:hover:underline">Go home</p>
   </a>

@@ -1,11 +1,10 @@
-<head>
+<>
   <script is:inline>
-    if (!window.__posthog_initialized) {
-      window.__posthog_initialized = true;
-
+    window.startPostHog = function (consentConfig) {
       !(function (t, e) {
         var o, n, p, r;
         e.__SV ||
+          (window.posthog && window.posthog.__loaded) ||
           ((window.posthog = e),
           (e._i = []),
           (e.init = function (i, s, a) {
@@ -16,11 +15,16 @@
                   t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
                 }));
             }
-            (((p = t.createElement("script")).type = "text/javascript"),
+            p ||
+              (((p = t.createElement("script")).type = "text/javascript"),
+              (p.crossOrigin = "anonymous"),
               (p.async = !0),
               (p.src =
                 s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") +
                 "/static/array.js"),
+              (p.onerror = function () {
+                p = null;
+              }),
               (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
                 p,
                 r,
@@ -41,7 +45,7 @@
                   return u.toString(1) + ".people (stub)";
                 },
                 o =
-                  "init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(
+                  "al ol ll init Il Rl Tl Ml Ol za El Dl Sl capture getExtension Pl nl Hl calculateEventProperties Bl register register_once register_for_session unregister unregister_for_session Vl Cl zl getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Gl identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset Zl shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty Ul ql createPersonProfile setInternalOrTestUser Wl ul hl opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing $l debug Ua Jn getPageViewId captureTraceFeedback captureTraceMetric bl".split(
                     " ",
                   ),
                 n = 0;
@@ -53,13 +57,15 @@
           }),
           (e.__SV = 1));
       })(document, window.posthog || []);
-
       posthog.init("phc_mwGjoNz5VjUekkAabvbc6dOiHkqvb83kIiNrTsaOjpx", {
         api_host: "/ph-site-base",
         ui_host: "https://eu.posthog.com",
-        person_profiles: "always",
-        defaults: "2026-01-30",
+        defaults: "2026-05-30",
+        cookieless_mode: "always",
+        person_profiles: "never",
+        disable_session_recording: true,
+        ...consentConfig,
       });
-    }
+    };
   </script>
-</head>
+</>

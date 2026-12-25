@@ -1,47 +1,109 @@
 ---
 import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
-import { SITE_TITLE, SITE_DESCRIPTION } from "@/const/names";
+import { SITE_AUTHOR, SITE_TITLE, SITE_DESCRIPTION } from "@/const/names";
 import VerticalHeader from "@/components/VerticalHeader.astro";
 import HorizontalHeader from "@/components/HorizontalHeader.astro";
 import Footer from "@/components/Footer.astro";
+import AnalyticsConsent from "@/components/AnalyticsConsent.astro";
+import { GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK } from "@/const/links";
 
 interface Props {
-  title?: string | undefined;
-  description?: string | undefined;
-  image?: string | undefined;
-  heading?: string | undefined;
-  subheading?: string | undefined;
+  title: string;
+  description?: string;
+  heading: string;
+  subheading?: string;
+  article?: { title: string; publishedAt: Date };
+  noindex?: boolean;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-
 const {
-  title = SITE_TITLE,
+  title,
+  heading,
+  subheading,
+  article,
   description = SITE_DESCRIPTION,
-  image = "",
-  heading = "",
-  subheading = "",
+  noindex = false,
 } = Astro.props;
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site)
+  : Astro.url;
+
+const socialImageURL = new URL("/social.png", canonicalURL);
+const author = {
+  "@type": "Person",
+  "@id": new URL("/#author", canonicalURL).href,
+  name: SITE_AUTHOR,
+  alternateName: SITE_TITLE,
+  url: new URL("/", canonicalURL).href,
+  sameAs: [GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK],
+};
+const structuredData = {
+  "@context": "https://schema.org",
+  ...(article
+    ? {
+        "@type": "BlogPosting",
+        headline: article.title,
+        description,
+        url: canonicalURL.href,
+        image: socialImageURL.href,
+        datePublished: article.publishedAt.toISOString(),
+        author,
+      }
+    : author),
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto">
   <head>
-    <!-- Global Metadata -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      !noindex && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+        />
+      )
+    }
+
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE_TITLE} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={SITE_TITLE} />
     <link
       rel="alternate"
       type="application/rss+xml"
       title={SITE_TITLE}
       href={new URL("rss.xml", Astro.site)}
     />
-    <meta name="generator" content={Astro.generator} />
-
     <!-- Font preloads -->
     <link
       rel="preload"
@@ -58,39 +120,15 @@ const {
       crossorigin="anonymous"
     />
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalURL} />
-
-    <!-- Primary Meta Tags -->
-    <title>{title}</title>
-    <meta name="title" content={title} />
-    <meta name="description" content={description} />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.url)} />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={Astro.url} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(image, Astro.url)} />
-
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={SITE_TITLE}
-      href={new URL("rss.xml", Astro.site)}
-    />
-
     <ClientRouter />
   </head>
 
   <body class="flex min-h-screen w-full flex-col p-4 font-normal md:p-10">
+    <a
+      class="fixed top-4 left-4 z-100 -translate-y-24 bg-white px-4 py-3 font-bold focus-visible:translate-y-0"
+      href="#main-content">Skip to content</a
+    >
+    {!noindex && <AnalyticsConsent />}
     <div class="md:hidden">
       <HorizontalHeader />
       <div class="py-3"></div>
@@ -99,10 +137,10 @@ const {
       <aside class="hidden md:block md:w-1/4">
         <VerticalHeader />
       </aside>
-      <main class="w-full md:w-3/4 md:max-w-2xl">
+      <main id="main-content" class="w-full md:w-3/4 md:max-w-2xl">
         <h1 class="text-4xl font-bold">{heading}</h1>
         <p class="py-6 whitespace-pre-line">{subheading}</p>
-        <hr />
+        <hr class="border-gray-200" />
         <section class="pt-6">
           <slot />
         </section>

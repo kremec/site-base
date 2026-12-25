@@ -1,0 +1,10 @@
+# subbyte
+
+> Klemen Remec’s personal website, software portfolio and engineering blog.
+
+## Pages
+
+- [Home](https://subbyte.dev/): About Klemen and his recent writing.
+- [Portfolio](https://subbyte.dev/portfolio/): Projects, source code links, technologies and skills.
+- [Blog](https://subbyte.dev/blog/): Articles on software engineering, learning and career development.
+- [RSS](https://subbyte.dev/rss.xml): Blog updates.

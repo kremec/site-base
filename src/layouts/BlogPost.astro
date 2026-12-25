@@ -2,7 +2,6 @@
 import type { CollectionEntry } from "astro:content";
 import { SITE_TITLE } from "@/const/names";
 import Page from "@/layouts/Page.astro";
-import FormattedDate from "@/components/FormattedDate.astro";
 
 type Props = CollectionEntry<"blog">["data"];
 
@@ -12,8 +11,9 @@ const { title, description, series, partInSeries, publishedAt } = Astro.props;
 <Page
   title={`${title} | ${SITE_TITLE} | Blog`}
   description={description}
+  article={{ title, publishedAt }}
   heading={title}
-  subheading={`${series} - Part ${partInSeries}\n${publishedAt.toLocaleDateString(
+  subheading={`${series}${partInSeries == null ? "" : ` - Part ${partInSeries}`}\n${publishedAt.toLocaleDateString(
     "en-si",
     {
       year: "numeric",

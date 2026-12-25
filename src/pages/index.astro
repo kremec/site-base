@@ -1,11 +1,10 @@
 ---
 import Page from "@/layouts/Page.astro";
 import Content from "@/content/pages/index.mdx";
-import PostHog from "@/util/PostHog.astro";
+import { SITE_AUTHOR, SITE_TITLE } from "@/const/names";
 ---
 
-<PostHog />
-<Page heading="Home">
+<Page title={`${SITE_TITLE} | ${SITE_AUTHOR}`} heading="Home">
   <article class="prose">
     <Content />
   </article>
