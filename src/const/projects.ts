@@ -10,7 +10,7 @@ export const PROJECTS: Project[] = [
     title: "subcycle",
     description:
       "App for menstrual cycle and symptoms tracking, while predicting your next cycle events for better planning and health management",
-    tech: ["Jetpack Compose", "Kotlin", "Android"],
+    tech: ["React Native", "Expo", "TypeScript"],
     link: "https://github.com/kremec/subcycle",
   },
   {
@@ -24,7 +24,7 @@ export const PROJECTS: Project[] = [
     title: "Website for PGD Škofljica",
     description:
       "The new website for a local volunteer fire department in Škofljica, Slovenia",
-    tech: ["React", "TypeScript", "HTML", "CSS"],
-    link: "https://github.com/kremec/PGDSkofljicaWeb",
+    tech: ["Astro", "TypeScript", "Tailwind CSS"],
+    link: "https://github.com/kremec/site-pgd-skofljica",
   },
 ];
