@@ -1,11 +1,12 @@
 ---
 import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
-import { SITE_AUTHOR, SITE_TITLE, SITE_DESCRIPTION } from "@/const/names";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
+
 import AnalyticsConsent from "@/components/AnalyticsConsent.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
 import { GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK } from "@/const/links";
+import { SITE_AUTHOR, SITE_TITLE, SITE_DESCRIPTION } from "@/const/names";
 
 interface Props {
   title: string;

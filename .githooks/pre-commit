@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+set -eu
+
+bunx --no-install oxfmt --check
+bunx --no-install oxlint --deny-warnings
+bunx --no-install astro check
