@@ -9,6 +9,10 @@ export const GET: APIRoute = async (context) => {
     throw new Error("No site - check astro config");
   }
   const posts = await getCollection("blog");
+  posts.sort(
+    (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
+  );
+
   return rss({
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
