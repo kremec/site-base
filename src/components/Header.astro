@@ -26,7 +26,7 @@ const profiles = [
 
 <header class="mb-6 md:mb-0 md:w-1/4">
   <nav aria-label="Main navigation" class="flex flex-col gap-6 md:gap-8">
-    <div class="flex justify-between md:flex-col md:items-start md:gap-6">
+    <div class="flex flex-wrap justify-between md:flex-col md:items-start md:gap-6">
       <a href="/" class="text-2xl font-bold">
         {SITE_TITLE}
       </a>
@@ -43,7 +43,7 @@ const profiles = [
         ))}
       </div>
     </div>
-    <div class="grid grid-cols-3 gap-y-2 xs:flex xs:flex-wrap xs:justify-evenly md:flex-col md:items-start">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(max(6rem,30%),1fr))] gap-y-2 xs:flex xs:flex-wrap xs:justify-evenly md:flex-col md:items-start">
       {profiles.map(([label, href]) => (
         <a
           {href}
