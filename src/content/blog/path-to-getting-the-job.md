@@ -4,11 +4,12 @@ description: "Guidelines for success in SWE career - Part 2"
 series: "Guidelines for success in SWE career"
 partInSeries: 2
 publishedAt: 2025-09-13
+rssGuid: "https://subbyte.dev/blog/path-to-getting-the-job/"
 ---
 
 In the second article in the series, I walk through the full hiring process, from finding opportunities and crafting a strong application to performing well in interviews.
 
-#### Companies discovering you
+## Companies discovering you
 
 A few years back, there were fewer qualified software engineers, and so companies would hire any promising candidate and train them instead of desperately searching for the perfect hire. This resulted in more opportunities for the few people looking for a job in this field.
 
@@ -17,9 +18,9 @@ Applying to jobs the old way requires proving that you'd be willing to put in th
 
 Nowadays, companies prefer hiring through referrals. This especially benefits small companies with no predefined hiring processes, since it gives them some confidence that new hires already know the basics.
 
-In a world where cold outreach is becoming increasingly ineffective, showing your impact on the community represents a harder but more certain path. And as I've discussed in [the first article](https://subbyte.net/blog/prepare-yourself), getting these types of opportunities is easier when you create valuable connections with people who share similar interests.
+In a world where cold outreach is becoming increasingly ineffective, showing your impact on the community represents a harder but more certain path. And as I've discussed in [the first article](/blog/prepare-yourself/), getting these types of opportunities is easier when you create valuable connections with people who share similar interests.
 
-#### You discovering companies
+## You discovering companies
 
 Getting noticed is only the beginning; the smart move is to back that visibility with targeted research. Before writing your application, look into the company, its staff, and what tools and technologies they use:
 
@@ -31,7 +32,7 @@ Getting noticed is only the beginning; the smart move is to back that visibility
 
 Use these insights when writing the application to present yourself in a way that aligns with the company's needs. This shows the recruiters that you're interested and motivated, putting you above the majority of applicants who send generic cover letters and resumes.
 
-#### Resume and cover letter
+## Resume and cover letter
 
 Use your findings from the research above to prepare a resume and a cover letter. They should be easy to skim, enabling recruiters to quickly spot your most relevant qualifications among a large volume of applications.
 
@@ -41,7 +42,7 @@ Resume should fit on one page and include the following sections: contact detail
 
 When applying for junior positions, recruiters often need to hire based on a promise of potential, as new engineers have no track record or professional accomplishments.
 
-#### Interviews
+## Interviews
 
 When interviewing, either in person or online, the main mission remains the same - match their technical standards and informal expectations, presenting yourself as a great addition to the team.
 
@@ -51,11 +52,11 @@ Prepare some questions in advance based on what you've learned about the company
 
 Beyond an individual's coding ability, clear communication to both customers and colleagues sets engineers who code just to close Jira tickets apart from engineers who actually care about product development and work in teams to deliver a better user experience. Because of that, presenting yourself as a pleasant person to work with is still one of the main criteria on which you'll be evaluated, especially when applying to smaller teams, such as those in startups.
 
-#### Too long, can't / won't read
+## Too long, can't / won't read
 
 Try interviewing often - if not for getting better at being interviewed, then to challenge your current skill level and improve the offers you receive. When interviewing, show relevant skills and personal traits, and demonstrate care and enthusiasm to stand out.
 
-#### External sources
+## External sources
 
 - [Pirate Software: Resume and Cover Letter](https://youtu.be/Di5Q35-t4A4)
 - [TheStandup: How We Got Our First Dev Job](https://youtu.be/_CwpzZ8AVio)

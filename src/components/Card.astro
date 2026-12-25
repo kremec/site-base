@@ -1,0 +1,47 @@
+---
+interface Props {
+  id: string;
+  href: string;
+  title: string;
+  description: string;
+  heading?: "h3" | "h4";
+  external?: boolean;
+}
+
+const {
+  id,
+  href,
+  title,
+  description,
+  heading: Heading = "h3",
+  external = false,
+} = Astro.props;
+const highlight =
+  "relative inline-block before:absolute before:inset-0 before:-z-10 before:bg-white before:blur-[0.5em]";
+---
+
+<div class="relative" transition:name={id}>
+  <a
+    {href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    aria-labelledby={`${id}-title`}
+    aria-describedby={`${id}-description`}
+    class="peer block rounded-md border-2 border-black bg-white"
+  >
+    <div class="bg-svg1 relative z-10 flex flex-col items-start rounded-sm p-3">
+      <Heading id={`${id}-title`} class="text-lg font-bold">
+        <span class={highlight} transition:name={`${id}-title`}>
+          {title}
+        </span>
+      </Heading>
+      <p id={`${id}-description`} class:list={[external && "mt-2 text-sm"]}>
+        <span class={highlight} transition:name={`${id}-description`}>
+          {description}
+        </span>
+      </p>
+      <slot />
+    </div>
+  </a>
+  <div class="bg-svg2 absolute top-2 left-2 -z-10 size-full rounded-md motion-safe:transition-[top] motion-safe:duration-300 motion-safe:peer-[:is(:hover,:focus-visible)]:-top-2"></div>
+</div>

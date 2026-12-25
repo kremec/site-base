@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://subbyte.dev/sitemap-index.xml
+Sitemap: https://www.subbyte.dev/sitemap-index.xml

@@ -10,6 +10,7 @@ const blog = defineCollection({
     series: z.string(),
     partInSeries: z.number().optional(),
     publishedAt: z.coerce.date(),
+    rssGuid: z.url().optional(),
   }),
 });
 

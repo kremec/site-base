@@ -1,0 +1,61 @@
+---
+import {
+  ANDROID_LINK,
+  EMAIL_LINK,
+  GITHUB_LINK,
+  LINKEDIN_LINK,
+  NOTES_LINK,
+  YOUTUBE_LINK,
+} from "@/const/links";
+import { SITE_TITLE } from "@/const/names";
+
+const pages = [
+  ["Portfolio", "/portfolio/"],
+  ["Blog", "/blog/"],
+  ["Notes", NOTES_LINK],
+  ["RSS", "/rss.xml"],
+];
+const profiles = [
+  ["GitHub", GITHUB_LINK],
+  ["Android", ANDROID_LINK],
+  ["YouTube", YOUTUBE_LINK],
+  ["LinkedIn", LINKEDIN_LINK],
+  ["Email", EMAIL_LINK],
+];
+---
+
+<header class="mb-6 md:mb-0 md:w-1/4">
+  <nav aria-label="Main navigation" class="flex flex-col gap-6 md:gap-8">
+    <div class="flex justify-between md:flex-col md:items-start md:gap-6">
+      <a href="/" class="text-2xl font-bold">
+        {SITE_TITLE}
+      </a>
+      <div class="grid grid-cols-[repeat(3,auto)] justify-items-end gap-x-4 md:flex md:flex-col md:items-start md:gap-y-2">
+        {pages.map(([label, href]) => (
+          <a
+            {href}
+            class="group first:col-span-3"
+            aria-current={Astro.url.pathname === href ? "page" : undefined}
+          >
+            {label}
+            <span class="mx-auto block h-[1.5px] max-w-0 bg-black group-[:is(:hover,:focus-visible)]:max-w-full motion-safe:transition-[max-width] motion-safe:duration-300" />
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-y-2 xs:flex xs:flex-wrap xs:justify-evenly md:flex-col md:items-start">
+      {profiles.map(([label, href]) => (
+        <a
+          {href}
+          class="group max-w-24 -skew-y-5 overflow-hidden bg-black px-1 text-white hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black motion-safe:transition-colors motion-safe:duration-500 motion-safe:ease-out"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="inline-block skew-y-5 p-[0.1rem] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-[:is(:hover,:focus-visible)]:skew-y-10">
+            {label}
+          </span>
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>

@@ -4,11 +4,12 @@ description: "Guidelines for success in SWE career - Part 1"
 series: "Guidelines for success in SWE career"
 partInSeries: 1
 publishedAt: 2025-09-13
+rssGuid: "https://subbyte.dev/blog/prepare-yourself/"
 ---
 
 In the first article in the series, I outline a mindset and habits that would, in my opinion, benefit both new and experienced software engineers through their software engineering journey.
 
-#### Sharpen not only the axe, but the whole toolbox
+## Sharpen not only the axe, but the whole toolbox
 
 Invest time in mastering fast, efficient navigation through your development environment, be it your code editor, terminal, or even the operating system itself. This early investment pays off in the long run - just like touch typing, it allows you to focus on the actual content of your work instead of the process of typing it out.
 
@@ -16,7 +17,7 @@ Another essential skill early in your engineering journey is version control, id
 
 In contrast, confidence in version control and overcoming the fear of making changes to the codebase let you experiment without fear of losing work. Git makes it trivial to track every change and, if things go south, roll back to the last working state.
 
-#### Trying is failing, and failing is progress
+## Trying is failing, and failing is progress
 
 In a way, version control lets you fail without fear of permanent damage, and a common misconception is that failure equates to permanent defeat. Especially in software engineering, this could not be further from the truth.
 
@@ -26,7 +27,7 @@ Experts have already navigated the pitfalls that novices are still working throu
 
 Continuous effort - not luck alone - is what creates those fortunate opportunities that give a chance of success. So stop chasing lucky breaks; they'll naturally present themselves through sustained hard work.
 
-#### Connecting the dots
+## Connecting the dots
 
 One of the simplest ways to not only meet new people but also get new opportunities when they arise is to have someone at your side on the journey who shows enthusiasm as much as you do. Seeking out groups of like-minded people who are equally passionate about exploring new technologies, discussing ideas, and sharing progress and experience leads to strong connections. Having a strong online presence in social groups through demonstrating your skills and making an impact on people there also gives recruiters a way to see your work.
 
@@ -34,11 +35,11 @@ Don't treat these connections as transactional - avoid demanding favors, such as
 
 Like many skills, networking starts off challenging for most, so keep trying and learning from failures until you succeed - hopefully you recognize this recurring theme. As you make a few key contacts, they might introduce you to their contacts, helping you discern who's trustworthy and respected.
 
-#### Too long, can't / won't read
+## Too long, can't / won't read
 
 Waiting for someone to help you leaves you waiting on the sidelines all your life. Don't wait for someone to open the door for you; take initiative yourself - actively network, try out new things and keep learning.
 
-#### External sources
+## External sources
 
 - [Marcus Buffet: A Bunch of Programming Advice I’d Give To Myself 15 Years Ago](https://mbuffett.com/posts/programming-advice-younger-self/)
 - [TheStandup: How We Got Our First Dev Job](https://youtu.be/_CwpzZ8AVio)

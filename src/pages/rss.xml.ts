@@ -16,6 +16,10 @@ export const GET: APIRoute = async (context) => {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.publishedAt,
+      // Preserve the IDs that subscribers received before the move to www.
+      customData: post.data.rssGuid
+        ? `<guid isPermaLink="true">${post.data.rssGuid}</guid>`
+        : undefined,
       link: `/blog/${post.id}/`,
     })),
   });

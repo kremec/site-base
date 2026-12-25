@@ -1,4 +1,15 @@
 {
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=UTF-8"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/ph-site-base/static/:path(.*)",

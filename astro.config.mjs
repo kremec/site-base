@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://subbyte.dev",
+  site: "https://www.subbyte.dev",
   integrations: [mdx(), sitemap()],
   build: { inlineStylesheets: "always" },
 

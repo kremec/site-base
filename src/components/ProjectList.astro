@@ -1,16 +1,22 @@
 ---
 import { PROJECTS } from "@/const/projects";
-import ProjectCard from "@/components/ProjectCard.astro";
+import Card from "@/components/Card.astro";
 ---
 
 <div class="not-prose text-black">
   <ul class="flex flex-col items-start gap-y-5">
-    {
-      PROJECTS.map((project) => (
-        <li class="w-full">
-          <ProjectCard {...project} />
-        </li>
-      ))
-    }
+    {PROJECTS.map(({ title, link, description, tech }, index) => (
+      <li class="w-full">
+        <Card
+          id={`project-${index}`}
+          href={link}
+          {title}
+          {description}
+          external
+        >
+          <p class="font-bold">{tech.join(", ")}</p>
+        </Card>
+      </li>
+    ))}
   </ul>
 </div>

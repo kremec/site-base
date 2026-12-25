@@ -10,22 +10,25 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "format:check": "prettier --check astro.config.mjs tailwind.config.mjs tsconfig.json package.json \"src/**/*.{astro,ts,css}\"",
+    "audit": "bun audit",
+    "verify": "bun run format:check && bun run audit && bun run check && bun run build"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.4",
-    "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.0",
-    "tailwindcss": "^4.3.3"
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "prettier": "3.8.1",
-    "prettier-plugin-astro": "0.14.1",
-    "typescript": "^6.0.0"
+    "@astrojs/check": "^0.9.12",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "^6.0.3"
   },
   "overrides": {
     "css-select": "^7.0.0",
