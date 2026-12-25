@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 
 import Card from "@/components/Card.astro";
-import FormattedDate from "@/components/FormattedDate.astro";
+import { postDate } from "@/util/postDate";
 
 interface Props {
   nested?: boolean;
@@ -53,7 +53,9 @@ sortedBlogSeries.forEach((series) => {
                   class="relative inline-block before:absolute before:inset-0 before:-z-10 before:bg-white before:blur-[0.5em]"
                   transition:name={`post-${id}-date`}
                 >
-                  <FormattedDate date={data.publishedAt} />
+                  <time datetime={data.publishedAt.toISOString()}>
+                    {postDate.format(data.publishedAt)}
+                  </time>
                 </span>
               </p>
             </Card>
