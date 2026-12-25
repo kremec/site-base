@@ -24,13 +24,13 @@ const profiles = [
 ];
 ---
 
-<header class="mb-6 md:mb-0 md:w-1/4">
+<header class="mb-6 md:mb-0 md:w-1/4 md:min-w-fit md:pr-4">
   <nav aria-label="Main navigation" class="flex flex-col gap-6 md:gap-8">
-    <div class="flex flex-wrap justify-between md:flex-col md:items-start md:gap-6">
+    <div class="flex flex-wrap justify-between gap-2 md:flex-col md:items-start md:gap-6">
       <a href="/" class="text-2xl font-bold">
         {SITE_TITLE}
       </a>
-      <div class="grid grid-cols-[repeat(3,auto)] justify-items-end gap-x-4 md:flex md:flex-col md:items-start md:gap-y-2">
+      <div class="grid grid-cols-[repeat(3,auto)] justify-items-end gap-x-[16px] md:flex md:flex-col md:items-start md:gap-y-2">
         {pages.map(([label, href]) => (
           <a
             {href}
