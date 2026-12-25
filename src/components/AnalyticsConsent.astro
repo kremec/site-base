@@ -47,11 +47,18 @@ import PostHog from "@/util/PostHog.astro";
 
   function readChoice() {
     try {
-      return localStorage.getItem(key);
+      const choice = localStorage.getItem(key);
+      return choice === "allow" || choice === "deny" ? choice : null;
     } catch {
       return null;
     }
   }
+
+  // Reserve the panel's space before Astro restores the reading position.
+  document.addEventListener("astro:before-swap", ({ newDocument }) => {
+    if (!readChoice())
+      newDocument.getElementById(key)?.removeAttribute("hidden");
+  });
 
   document.addEventListener("astro:page-load", () => {
     const panel = document.querySelector<HTMLElement>("#analytics-consent");
@@ -70,14 +77,19 @@ import PostHog from "@/util/PostHog.astro";
 
     const choice = readChoice();
     settings.hidden = false;
-    showPanel(choice !== "allow" && choice !== "deny");
+    showPanel(!choice);
     if (choice === "allow") startAnalytics();
+
+    function focusControl(element: HTMLElement) {
+      element.focus({ preventScroll: true });
+      element.scrollIntoView({ block: "nearest" });
+    }
 
     settings.addEventListener("click", () => {
       openedFromSettings = true;
       error.textContent = "";
       showPanel(true);
-      panel.focus();
+      focusControl(panel);
     });
 
     for (const button of panel.querySelectorAll<HTMLButtonElement>(
@@ -93,7 +105,7 @@ import PostHog from "@/util/PostHog.astro";
         }
 
         showPanel(false);
-        if (openedFromSettings) settings.focus();
+        if (openedFromSettings) focusControl(settings);
         else
           document
             .querySelector<HTMLElement>('a[href="#main-content"]')
