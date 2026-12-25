@@ -1,43 +1,27 @@
-# Astro Starter Kit: Minimal
+# subbyte
 
-```sh
-bun create astro@latest -- --template minimal
-```
+## Development
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Use Bun and Node.js 22.23.4 or newer. Install the locked dependencies with
+`bun install --frozen-lockfile`.
 
-## 🚀 Project Structure
+- `bun run dev` starts the local development server.
+- `bun run build` generates the static site in `dist/`.
+- `bun run preview` serves the last static build.
 
-Inside of your Astro project, you'll see the following folders and files:
+Installing dependencies in a Git checkout registers a pre-commit hook.
+It checks formatting with Oxfmt, lints with Oxlint and runs Astro’s type checker.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Deployment
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Vercel serves the static build at https://www.subbyte.dev/. The blog and RSS
+feed are generated at build time. No routes need on-demand rendering, so the
+Astro Vercel adapter is unnecessary. `vercel.json` sets the UTF-8 header for
+`llms.txt` and proxies PostHog requests after visitors opt in.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Before deploying, enable [cookieless tracking](https://posthog.com/tutorials/cookieless-tracking)
+in PostHog under Settings → Project → Web analytics. After deploying, opt in
+and confirm a page view appears in the project.
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command               | Action                                           |
-| :-------------------- | :----------------------------------------------- |
-| `bun install`         | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Existing posts keep their original RSS identifiers in `rssGuid`. New posts
+can omit it to use their canonical URL.
