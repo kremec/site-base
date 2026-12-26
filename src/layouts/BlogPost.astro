@@ -3,7 +3,6 @@ import type { CollectionEntry } from "astro:content";
 
 import { SITE_TITLE } from "@/const/names";
 import Page from "@/layouts/Page.astro";
-import { postDate } from "@/util/postDate";
 
 type Props = CollectionEntry<"blog">["data"];
 
@@ -15,7 +14,9 @@ const { title, description, series, partInSeries, publishedAt } = Astro.props;
   description={description}
   article={{ title, publishedAt }}
   heading={title}
-  subheading={`${series}${partInSeries == null ? "" : ` - Part ${partInSeries}`}\n${postDate.format(publishedAt)}`}
+  subheading={
+    partInSeries == null ? series : `${series} - Part ${partInSeries}`
+  }
 >
   <article class="prose prose-h2:mt-6 prose-h2:mb-2 prose-h2:text-base prose-h2:font-semibold">
     <slot />

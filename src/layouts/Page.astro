@@ -4,6 +4,7 @@ import { ClientRouter } from "astro:transitions";
 
 import AnalyticsConsent from "@/components/AnalyticsConsent.astro";
 import Footer from "@/components/Footer.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
 import Header from "@/components/Header.astro";
 import { GITHUB_LINK, LINKEDIN_LINK, YOUTUBE_LINK } from "@/const/links";
 import { SITE_AUTHOR, SITE_TITLE, SITE_DESCRIPTION } from "@/const/names";
@@ -133,7 +134,15 @@ const structuredData = {
       <Header />
       <main id="main-content" class="w-full md:w-3/4 md:max-w-2xl">
         <h1 class="text-4xl font-bold">{heading}</h1>
-        <p class="py-6 whitespace-pre-line">{subheading}</p>
+        <p class="py-6 whitespace-pre-line">
+          {subheading}
+          {article && (
+            <>
+              <br />
+              <FormattedDate date={article.publishedAt} />
+            </>
+          )}
+        </p>
         <hr class="border-gray-200" />
         <section class="pt-6">
           <slot />
