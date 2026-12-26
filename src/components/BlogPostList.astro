@@ -5,46 +5,42 @@ import Card from "@/components/Card.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 
 interface Props {
-  nested?: boolean;
+  recent?: boolean;
 }
 
-const { nested = false } = Astro.props;
-const SeriesHeading = nested ? "h3" : "h2";
+const { recent = false } = Astro.props;
+const SeriesHeading = recent ? "h3" : "h2";
 
 const blogs = await getCollection("blog");
 
-const blogsBySeries = blogs.reduce(
-  (acc, blog) => {
-    if (!acc[blog.data.series]) {
-      acc[blog.data.series] = [];
-    }
-    acc[blog.data.series].push(blog);
-    return acc;
-  },
-  {} as Record<string, typeof blogs>,
-);
-
-const sortedBlogSeries = Object.keys(blogsBySeries).sort();
-
-sortedBlogSeries.forEach((series) => {
-  blogsBySeries[series].sort((a, b) => {
-    return (a.data.partInSeries ?? 0) - (b.data.partInSeries ?? 0);
-  });
+blogs.sort((a, b) => {
+  if (recent) {
+    const byDate = b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
+    if (byDate) return byDate;
+  }
+  return (a.data.partInSeries ?? 0) - (b.data.partInSeries ?? 0);
 });
+
+const bySeries = Map.groupBy(
+  recent ? blogs.slice(0, 3) : blogs,
+  (post) => post.data.series,
+);
+const seriesNames = [...bySeries.keys()];
+if (!recent) seriesNames.sort();
 ---
 
 <ul class="flex flex-col items-center gap-y-5">
-  {sortedBlogSeries.length === 0 && <li>No posts yet</li>}
-  {sortedBlogSeries.map((series) => (
+  {seriesNames.length === 0 && <li>No posts yet</li>}
+  {seriesNames.map((series) => (
     <li class="w-full">
       <SeriesHeading class="mb-4 text-xl font-bold">{series}</SeriesHeading>
       <ul class="flex flex-col items-center gap-y-5">
-        {blogsBySeries[series].map(({ id, data }) => (
+        {bySeries.get(series)!.map(({ id, data }) => (
           <li class="w-full">
             <Card
               id={`post-${id}`}
               href={`/blog/${id}/`}
-              heading={nested ? "h4" : "h3"}
+              heading={recent ? "h4" : "h3"}
               title={data.title}
               description={data.description}
             >
