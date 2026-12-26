@@ -44,8 +44,10 @@ import PostHog from "@/util/PostHog.astro";
   const key = "analytics-consent";
   declare const startPostHog: (consentConfig: Record<string, unknown>) => void;
   let analyticsStarted = false;
+  let revoked = false;
 
   function readChoice() {
+    if (revoked) return null;
     try {
       const choice = localStorage.getItem(key);
       return choice === "allow" || choice === "deny" ? choice : null;
@@ -63,30 +65,26 @@ import PostHog from "@/util/PostHog.astro";
   document.addEventListener("astro:page-load", () => {
     const panel = document.getElementById(key);
     if (!panel) return;
-    const settings = document.querySelector<HTMLButtonElement>(
-      "[data-analytics-settings]",
-    )!;
+    const disable = document.getElementById("disable-analytics")!;
     const error = panel.querySelector<HTMLElement>("[data-analytics-error]")!;
-    let returnTo = document.querySelector<HTMLElement>(
-      'a[href="#main-content"]',
-    )!;
-
-    const showPanel = (open: boolean, focus?: HTMLElement) => {
-      panel.hidden = !open;
-      settings.ariaExpanded = String(open);
-      focus?.focus({ preventScroll: true });
-      focus?.scrollIntoView({ block: "nearest" });
-    };
-
     const choice = readChoice();
-    settings.hidden = false;
-    showPanel(!choice);
+    panel.hidden = !!choice;
+    disable.hidden = choice !== "allow";
     if (choice === "allow") startAnalytics();
 
-    settings.onclick = () => {
-      returnTo = settings;
+    disable.onclick = () => {
+      disable.hidden = true;
+      panel.hidden = false;
       error.textContent = "";
-      showPanel(true, panel);
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        revoked = true;
+        error.textContent =
+          "Analytics stopped on this page, but your browser could not save the change.";
+      }
+      panel.focus({ preventScroll: true });
+      panel.scrollIntoView({ block: "nearest" });
     };
 
     for (const button of panel.querySelectorAll("button")) {
@@ -98,8 +96,10 @@ import PostHog from "@/util/PostHog.astro";
           error.textContent = "Your browser could not save this choice.";
           return;
         }
-
-        showPanel(false, returnTo);
+        revoked = false;
+        panel.hidden = true;
+        disable.hidden = next !== "allow";
+        document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
         if (next === "allow") startAnalytics();
       };
     }
