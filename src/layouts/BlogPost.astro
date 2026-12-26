@@ -14,14 +14,9 @@ const { title, description, series, partInSeries, publishedAt } = Astro.props;
   description={description}
   article={{ title, publishedAt }}
   heading={title}
-  subheading={`${series}${partInSeries == null ? "" : ` - Part ${partInSeries}`}\n${publishedAt.toLocaleDateString(
-    "en-si",
-    {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    },
-  )}`}
+  subheading={
+    partInSeries == null ? series : `${series} - Part ${partInSeries}`
+  }
 >
   <article class="prose prose-h2:mt-6 prose-h2:mb-2 prose-h2:text-base prose-h2:font-semibold">
     <slot />
