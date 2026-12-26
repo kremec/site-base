@@ -2,7 +2,7 @@
 import PostHog from "@/util/PostHog.astro";
 ---
 
-<section
+<form
   id="analytics-consent"
   aria-labelledby="analytics-consent-title"
   class="border-b mb-6 border-gray-200 pb-4"
@@ -17,26 +17,16 @@ import PostHog from "@/util/PostHog.astro";
           How it works
         </a>
       </p>
-      <p role="status" id="analytics-error"></p>
+      <p role="status" id="analytics-error" hidden>
+        Your browser could not save your choice. Analytics is off on this page.
+      </p>
     </div>
-    <div class="flex flex-wrap gap-2">
-      <button
-        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
-        type="button"
-        value="deny"
-      >
-        Decline
-      </button>
-      <button
-        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
-        type="button"
-        value="allow"
-      >
-        Allow
-      </button>
+    <div class="flex flex-wrap gap-2 *:min-h-11 *:cursor-pointer *:border *:border-current *:px-4 *:text-sm *:font-bold">
+      <button value="deny">Decline</button>
+      <button value="allow">Allow</button>
     </div>
   </div>
-</section>
+</form>
 
 <PostHog />
 
@@ -44,65 +34,56 @@ import PostHog from "@/util/PostHog.astro";
   declare function startPostHog(config: Record<string, unknown>): void;
 
   const key = "analytics-consent";
-  let disabledForPage = false;
+  let storageFailed = false;
 
   function readChoice() {
-    if (disabledForPage) return null;
     try {
-      const choice = localStorage.getItem(key);
-      return choice === "allow" || choice === "deny" ? choice : null;
+      return storageFailed ? null : localStorage.getItem(key);
     } catch {
       return null;
     }
   }
 
-  // Reserve the banner's space before Astro restores the reading position.
-  document.addEventListener("astro:before-swap", ({ newDocument }) => {
-    if (!readChoice())
-      newDocument.getElementById(key)?.removeAttribute("hidden");
-  });
+  render(document);
 
-  document.addEventListener("astro:page-load", () => {
-    const panel = document.getElementById(key);
-    if (!panel) return;
-    const disable = document.getElementById("disable-analytics")!;
-    const error = document.getElementById("analytics-error")!;
+  // Reserve the banner’s space before Astro restores the reading position.
+  document.addEventListener("astro:before-swap", ({ newDocument }) =>
+    render(newDocument),
+  );
 
-    const updateConsent = () => {
-      const choice = readChoice();
-      panel.hidden = choice !== null;
-      disable.hidden = choice !== "allow";
-      if (choice === "allow") startAnalytics();
-    };
+  function render(page: Document) {
+    const banner = page.getElementById(key);
+    if (!banner) return;
 
-    updateConsent();
+    const choice = readChoice();
+    banner.onsubmit = saveChoice;
+    banner.hidden = choice === "allow" || choice === "deny";
+    page.getElementById("disable-analytics")!.hidden = choice !== "allow";
+    page.getElementById("analytics-error")!.hidden = !storageFailed;
+    if (choice === "allow") startAnalytics();
+  }
 
-    const saveChoice = (choice: string | null) => {
-      try {
-        if (choice === null) localStorage.removeItem(key);
-        else localStorage.setItem(key, choice);
-        disabledForPage = false;
-        error.textContent = "";
-      } catch {
-        disabledForPage = true;
-        error.textContent =
-          "Your browser could not save your choice. Analytics is off on this page.";
-      }
+  function saveChoice(event: SubmitEvent) {
+    event.preventDefault();
+    const choice = event.submitter?.getAttribute("value");
+    if (!choice) return;
 
-      updateConsent();
-      if (panel.hidden) {
-        document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
-      } else {
-        panel.focus({ preventScroll: true });
-        panel.scrollIntoView({ block: "nearest" });
-      }
-    };
-
-    for (const button of panel.querySelectorAll("button")) {
-      button.onclick = () => saveChoice(button.value);
+    try {
+      if (choice === "disable") localStorage.removeItem(key);
+      else localStorage.setItem(key, choice);
+      storageFailed = false;
+    } catch {
+      storageFailed = true;
     }
-    disable.onclick = () => saveChoice(null);
-  });
+
+    render(document);
+    const banner = document.getElementById(key)!;
+    const target = banner.hidden
+      ? document.querySelector<HTMLElement>('a[href="#main-content"]')!
+      : banner;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "nearest" });
+  }
 
   function startAnalytics() {
     if ("posthog" in window) return;
@@ -114,9 +95,8 @@ import PostHog from "@/util/PostHog.astro";
       disable_beacon: true,
       fetch_options: {
         get signal() {
-          return hasConsent()
-            ? AbortSignal.timeout(60_000)
-            : AbortSignal.abort();
+          if (!hasConsent()) return AbortSignal.abort();
+          return AbortSignal.timeout(60_000);
         },
       },
     });
